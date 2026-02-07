@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-NEXT | The Apex of Influence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Noto+Sans+JP:wght@100;400;900&display=swap');
+
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #9d00ff;
+            --bg-black: #050505;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #ffffff;
+            font-family: 'Noto Sans JP', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .font-sync { font-family: 'Syncopate', sans-serif; }
+        
+        /* 1. 動的な背景アニメーション */
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #fff, var(--neon-blue), var(--neon-purple), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* 2. プロ仕様の重厚なカード */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 242, 255, 0.05);
+            transform: translateY(-10px);
+        }
+
+        /* 3. 業界の厚みを感じさせる「横スクロール」 */
+        .horizontal-container {
+            display: flex;
+            width: 400%; /* JSで調整 */
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-blue); }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-[100] mix-blend-difference p-8 flex justify-between items-center">
+        <div class="text-3xl font-sync font-bold tracking-tighter italic">V-NEXT<span class="text-[var(--neon-blue)]">.</span></div>
+        <div class="flex gap-12 text-[10px] font-bold tracking-[0.4em] uppercase">
+            <a href="#about" class="hover:text-[var(--neon-blue)] transition">Philosophy</a>
+            <a href="#strategy" class="hover:text-[var(--neon-blue)] transition">Strategy</a>
+            <a href="#talents" class="hover:text-[var(--neon-blue)] transition">Talents</a>
+            <a href="#audition" class="px-6 py-2 border border-white/20 rounded-full hover:bg-white hover:text-black transition">Entry</a>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero (Impact) -->
+    <section class="h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="text-center z-10 px-6">
+            <h2 class="font-sync text-sm tracking-[1em] mb-8 text-gray-500 opacity-0 hero-el">THE APEX OF LIVE ENTERTAINMENT</h2>
+            <h1 class="text-7xl md:text-[12rem] font-black leading-none mb-10 opacity-0 hero-el">
+                BEYOND<br><span class="gradient-text italic">ICON.</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-gray-400 text-sm md:text-base tracking-widest leading-loose opacity-0 hero-el">
+                ライバーの定義を塗り替える。私たちは、個の影響力を資本化し、<br>
+                永続的な価値を持つ「IP」へと昇華させる唯一のエージェンシー。
+            </p>
+        </div>
+        <div class="absolute bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center opacity-0 hero-el">
+            <span class="text-[8px] tracking-[0.5em] mb-4">SCROLL TO DISCOVER</span>
+            <div class="w-[1px] h-20 bg-gradient-to-b from-[var(--neon-blue)] to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Section 2: Core Metrics (Evidence) -->
+    <section class="py-40 bg-white text-black overflow-hidden">
+        <div class="whitespace-nowrap flex marquee-text font-black text-8xl md:text-[15rem] leading-none opacity-5 italic mb-20">
+            STRATEGY • POWER • INFLUENCE • CAPITAL • DEFENSE • STRATEGY • POWER • INFLUENCE • CAPITAL • DEFENSE • 
+        </div>
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-24 items-center">
+            <div>
+                <h3 class="text-5xl md:text-8xl font-black mb-12 leading-tight">数字が語る、<br>圧倒的格差。</h3>
+                <div class="space-y-12">
+                    <div class="flex gap-8 items-start border-l-4 border-black pl-8">
+                        <div>
+                            <div class="text-4xl font-black italic">1.5 Billion+</div>
+                            <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Monthly Impressions</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 items-start border-l-4 border-black pl-8">
+                        <div>
+                            <div class="text-4xl font-black italic">80% Over</div>
+                            <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Global Reach Rate</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 items-start border-l-4 border-black pl-8">
+                        <div>
+                            <div class="text-4xl font-black italic">No.1</div>
+                            <p class="text-sm font-bold text-gray-500 uppercase tracking-widest">Corporate Tie-up Performance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <p class="text-xl leading-relaxed font-bold">
+                    321のような国内最大級のネットワークを基盤にしつつ、V-NEXTは「質の極致」を追求します。
+                    単なる配信サポートに留まらず、広告、出版、音楽制作、海外進出。
+                    トップライバーが直面する「次の壁」を破壊するための全リソースをここに集結させました。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Professional Strategy (Depth) -->
+    <section id="strategy" class="py-40">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-32">
+                <h2 class="text-6xl md:text-9xl font-black uppercase tracking-tighter leading-none">The<br><span class="text-[var(--neon-blue)]">Method.</span></h2>
+                <p class="text-gray-500 max-w-sm text-sm tracking-widest">
+                    なぜV-NEXTの所属は「消えない」のか。その裏側にある3つのプロフェッショナル戦略。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-panel p-12 rounded-3xl relative group">
+                    <span class="text-6xl font-black text-white/5 absolute top-10 right-10 group-hover:text-[var(--neon-blue)]/20 transition">01</span>
+                    <h4 class="text-2xl font-bold mb-8">IP Development</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 text-[var(--neon-blue)]"></i> 2D/3Dモデルの資産化戦略</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 text-[var(--neon-blue)]"></i> オリジナルグッズ・ブランド構築</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 text-[var(--neon-blue)]"></i> 著作権管理・ライセンスビジネス</li>
+                    </ul>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-panel p-12 rounded-3xl relative group">
+                    <span class="text-6xl font-black text-white/5 absolute top-10 right-10 group-hover:text-[var(--neon-purple)]/20 transition">02</span>
+                    <h4 class="text-2xl font-bold mb-8">Data Science</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 text-[var(--neon-purple)]"></i> アルゴリズム逆引き解析</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 text-[var(--neon-purple)]"></i> 視聴者心理・エンゲージメント最適化</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 text-[var(--neon-purple)]"></i> リアルタイムABテスト支援</li>
+                    </ul>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-panel p-12 rounded-3xl relative group border-t-2 border-t-[var(--neon-blue)]">
+                    <span class="text-6xl font-black text-white/5 absolute top-10 right-10 group-hover:text-[var(--neon-blue)]/20 transition">03</span>
+                    <h4 class="text-2xl font-bold mb-8">Ironclad Defense</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i data-lucide="shield" class="w-4 text-white"></i> 専属顧問弁護士による誹謗中傷即時対応</li>
+                        <li class="flex items-center gap-2"><i data-lucide="shield" class="w-4 text-white"></i> 24時間体制のメンタルウェルネスケア</li>
+                        <li class="flex items-center gap-2"><i data-lucide="shield" class="w-4 text-white"></i> 確定申告・資産運用コンサルティング</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Horizontal Talent Showcase -->
+    <section id="talents" class="py-40 bg-[#0a0a0a] overflow-hidden">
+        <div class="px-6 mb-20">
+            <h2 class="text-4xl font-sync font-bold tracking-[0.3em]">LEADING TALENTS</h2>
+        </div>
+        <div class="horizontal-scroll flex gap-8 px-6">
+            <!-- Talent 1 -->
+            <div class="min-w-[400px] aspect-[4/5] glass-panel rounded-3xl p-8 flex flex-col justify-end relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                <i data-lucide="sparkles" class="absolute top-10 right-10 text-[var(--neon-blue)] opacity-50 w-20 h-20"></i>
+                <div class="z-20">
+                    <div class="text-xs font-bold tracking-[0.5em] text-[var(--neon-blue)] mb-2 uppercase italic">Virtual Diva</div>
+                    <h5 class="text-4xl font-black mb-4">MIRA</h5>
+                    <p class="text-xs text-gray-500 uppercase font-sync">Followers: 3.2M / Spotify: Top 10</p>
+                </div>
+            </div>
+            <!-- Talent 2 -->
+            <div class="min-w-[400px] aspect-[4/5] glass-panel rounded-3xl p-8 flex flex-col justify-end relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                <i data-lucide="zap" class="absolute top-10 right-10 text-[var(--neon-purple)] opacity-50 w-20 h-20"></i>
+                <div class="z-20">
+                    <div class="text-xs font-bold tracking-[0.5em] text-[var(--neon-purple)] mb-2 uppercase italic">E-Sports Icon</div>
+                    <h5 class="text-4xl font-black mb-4">KAI</h5>
+                    <p class="text-xs text-gray-500 uppercase font-sync">Twitch Peak: 150k / Pro Gamer</p>
+                </div>
+            </div>
+             <!-- Talent 3 -->
+             <div class="min-w-[400px] aspect-[4/5] glass-panel rounded-3xl p-8 flex flex-col justify-end relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                <div class="z-20">
+                    <div class="text-xs font-bold tracking-[0.5em] text-white mb-2 uppercase italic">Variety Master</div>
+                    <h5 class="text-4xl font-black mb-4">REINA</h5>
+                    <p class="text-xs text-gray-500 uppercase font-sync">Annual CM: 12 Contracts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: The Roadmap (The Process) -->
+    <section class="py-40 px-6 max-w-5xl mx-auto">
+        <h2 class="text-center text-4xl md:text-6xl font-black mb-32 italic uppercase">Roadmap to <span class="text-[var(--neon-blue)]">Legend</span></h2>
+        <div class="space-y-32 relative">
+            <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-white/10 -translate-x-1/2 hidden md:block"></div>
+            
+            <div class="flex flex-col md:flex-row gap-10 items-center reveal-el">
+                <div class="md:w-1/2 md:text-right">
+                    <span class="text-xs font-sync text-[var(--neon-blue)] font-bold tracking-widest">STEP 01</span>
+                    <h6 class="text-3xl font-black my-4">Audit & Reconstruction</h6>
+                    <p class="text-gray-400">現在の活動を全分解し、データに基づいた再構築。潜在的なファン層を特定し、最短ルートの成長マップを作成。</p>
+                </div>
+                <div class="w-12 h-12 bg-white rounded-full z-10 flex items-center justify-center text-black font-black">1</div>
+                <div class="md:w-1/2"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse gap-10 items-center reveal-el">
+                <div class="md:w-1/2 text-left">
+                    <span class="text-xs font-sync text-[var(--neon-purple)] font-bold tracking-widest">STEP 02</span>
+                    <h6 class="text-3xl font-black my-4">Visual & IP Design</h6>
+                    <p class="text-gray-400">プロ級のクリエイター陣によるビジュアル刷新。ただの「絵」ではなく、10年後も通用する「資産としてのIP」を構築。</p>
+                </div>
+                <div class="w-12 h-12 bg-white rounded-full z-10 flex items-center justify-center text-black font-black">2</div>
+                <div class="md:w-1/2"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-10 items-center reveal-el">
+                <div class="md:w-1/2 md:text-right">
+                    <span class="text-xs font-sync text-[var(--neon-blue)] font-bold tracking-widest">STEP 03</span>
+                    <h6 class="text-3xl font-black my-4">Media Dominance</h6>
+                    <p class="text-gray-400">提携企業案件の独占提供。SNSの枠を超え、地上波・映画・イベントなど多角的な露出をプロデュース。</p>
+                </div>
+                <div class="w-12 h-12 bg-white rounded-full z-10 flex items-center justify-center text-black font-black">3</div>
+                <div class="md:w-1/2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audition Section -->
+    <section id="audition" class="py-60 relative flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-white z-0"></div>
+        <div class="relative z-10 text-center text-black px-6">
+            <h2 class="text-6xl md:text-[12rem] font-black leading-none uppercase mb-12 italic tracking-tighter">Are you<br>the <span class="text-white bg-black px-4">0.1%?</span></h2>
+            <p class="text-xl font-bold mb-16 tracking-widest">募集は、本気で「象徴」を目指す者のみ。</p>
+            <div class="flex flex-col md:flex-row gap-8 justify-center">
+                <button class="bg-black text-white px-16 py-8 text-2xl font-black rounded-full hover:scale-110 transition shadow-2xl">
+                    APPLY NOW
+                </button>
+                <button class="border-2 border-black px-16 py-8 text-2xl font-black rounded-full hover:bg-black hover:text-white transition">
+                    VIEW TERMS
+                </button>
+            </div>
+            <p class="mt-12 text-xs font-black opacity-30 uppercase tracking-[0.5em]">Global Standards Applied.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-20 border-t border-white/5 bg-black">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-20">
+            <div>
+                <div class="text-5xl font-sync font-bold mb-10 italic">V-NEXT<span class="text-[var(--neon-blue)]">.</span></div>
+                <p class="text-gray-600 text-sm max-w-sm font-bold uppercase tracking-widest">
+                    The highest tier agency for the top 0.1% creators. <br>
+                    Tokyo / Los Angeles / Seoul
+                </p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-20">
+                <div>
+                    <h6 class="font-bold mb-8 uppercase tracking-widest text-xs text-gray-500">Navigation</h6>
+                    <ul class="space-y-4 text-sm font-bold">
+                        <li><a href="#">Vision</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Talents</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-8 uppercase tracking-widest text-xs text-gray-500">Legal</h6>
+                    <ul class="space-y-4 text-sm font-bold">
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Company</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="mt-40 text-center text-[10px] text-gray-800 tracking-[1em] uppercase">
+            &copy; 2024 V-NEXT INFLUENCE GROUP. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // GSAP Registration
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Reveal
+        window.onload = () => {
+            gsap.to('.hero-el', {
+                opacity: 1,
+                y: -20,
+                duration: 1.5,
+                stagger: 0.2,
+                ease: "power4.out"
+            });
+        };
+
+        // Horizontal Scroll for Talents
+        gsap.to(".horizontal-scroll", {
+            xPercent: -50,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#talents",
+                pin: true,
+                scrub: 1,
+                end: () => "+=" + document.querySelector(".horizontal-scroll").offsetWidth
+            }
+        });
+
+        // Marquee Effect
+        gsap.to(".marquee-text", {
+            xPercent: -50,
+            repeat: -1,
+            duration: 20,
+            ease: "none"
+        });
+
+        // RoadMap Reveal
+        document.querySelectorAll('.reveal-el').forEach((el) => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // Background Sparkle Effect (Simple Canvas substitute for high-end feel)
+        const bg = document.getElementById('canvas-bg');
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            bg.style.background = `radial-gradient(circle at ${x}% ${y}%, #111 0%, #000 100%)`;
+        });
+    </script>
+</body>
+</html>
